@@ -1,0 +1,17 @@
+name: retrospective
+description: "Conduct a sprint or epic retrospective to capture lessons learned and improvement actions"
+author: "TNG Crew"
+
+config_source: "{project-root}/_bmad/tng/config.yaml"
+output_folder: "{config_source}:output_folder"
+user_name: "{config_source}:user_name"
+communication_language: "{config_source}:communication_language"
+document_output_language: "{config_source}:document_output_language"
+implementation_artifacts: "{config_source}:implementation_artifacts"
+
+installed_path: "{project-root}/_bmad/tng/workflows/4-implementation/retrospective"
+sprint_status: "{implementation_artifacts}/sprint-status.yaml"
+project_context: "**/project-context.md"
+
+standalone: true
+web_bundle: false

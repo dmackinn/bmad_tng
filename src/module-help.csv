@@ -1,0 +1,31 @@
+module,phase,name,code,sequence,workflow-file,command,required,agent,options,description,output-location,outputs
+tng,1-analysis,Brainstorm Project,BP,10,workflows/1-analysis/brainstorm-project/workflow.md,exec,false,troi,,"[BP] Brainstorm Project - explore ideas and user problems",planning_artifacts,brainstorm-notes
+tng,1-analysis,Requirements Gathering,RG,20,workflows/1-analysis/requirements-gathering/workflow.md,exec,true,troi,,"[RG] Requirements Gathering - elicit and structure user requirements",planning_artifacts,requirements
+tng,1-analysis,Domain Research,DX,30,workflows/1-analysis/domain-research/workflow.md,exec,false,troi,,"[DX] Domain Research - investigate domain concepts and constraints",project_knowledge,research
+tng,2-planning,Create PRD,CP,10,workflows/2-planning/create-prd/workflow.md,exec,true,picard,,"[CP] Create Product Requirements Document",planning_artifacts,prd
+tng,2-planning,Validate PRD,VP,20,workflows/2-planning/validate-prd/workflow.md,exec,true,picard,,"[VP] Validate a Product Requirements Document",planning_artifacts,prd-validation
+tng,2-planning,Create UX Design,CU,30,workflows/2-planning/create-ux-design/workflow.md,exec,false,troi,,"[CU] Create UX Design - user flows, wireframes, interaction patterns",planning_artifacts,ux-design
+tng,3-solutioning,Create Architecture,CA,10,workflows/3-solutioning/create-architecture/workflow.md,exec,true,laforge,,"[CA] Create Architecture Document",planning_artifacts,architecture
+tng,3-solutioning,Create Epics and Stories,CE,20,workflows/3-solutioning/create-epics-and-stories/workflow.md,exec,true,picard,,"[CE] Create Epics and User Stories from PRD",planning_artifacts,epics-and-stories
+tng,3-solutioning,Check Implementation Readiness,IR,30,workflows/3-solutioning/check-implementation-readiness/workflow.md,exec,true,picard|laforge,,"[IR] Implementation Readiness Review",planning_artifacts,readiness-checklist
+tng,3-solutioning,Threat Model,TM,40,workflows/3-solutioning/threat-model/workflow.md,exec,false,laforge|worf,,"[TM] Threat Model - identify security concerns",planning_artifacts,threat-model
+tng,4-implementation,Sprint Planning,SP,10,workflows/4-implementation/sprint-planning/workflow.yaml,workflow,true,riker,,"[SP] Sprint Planning - select and prioritize stories",implementation_artifacts,sprint-plan
+tng,4-implementation,Create Story,CS,20,workflows/4-implementation/create-story/workflow.yaml,workflow,true,riker,,"[CS] Create Story - prepare a fully detailed story",implementation_artifacts,story
+tng,4-implementation,Dev Story,DS,30,workflows/4-implementation/dev-story/workflow.yaml,workflow,true,data-soong,,"[DS] Execute Dev Story - implement story tasks with TDD",implementation_artifacts,implementation
+tng,4-implementation,Code Review,CR,40,workflows/4-implementation/code-review/workflow.yaml,workflow,true,crusher|data-soong,,"[CR] Code Review - thorough independent review",implementation_artifacts,code-review
+tng,4-implementation,Security Audit,SA,50,workflows/4-implementation/security-audit/workflow.yaml,workflow,false,worf,,"[SA] Security Audit - comprehensive security review",implementation_artifacts,security-audit
+tng,4-implementation,Correct Course,CC,60,workflows/4-implementation/correct-course/workflow.yaml,workflow,false,picard|riker,,"[CC] Course Correction - realign when things go off track",implementation_artifacts,course-correction
+tng,4-implementation,Retrospective,ER,70,workflows/4-implementation/retrospective/workflow.yaml,workflow,false,riker,,"[ER] Epic Retrospective - conduct sprint/epic retrospective",implementation_artifacts,retrospective
+tng,5-chaos,Chaos Scenario,CH,10,workflows/5-chaos/chaos-scenario/workflow.md,exec,false,q,,"[CH] Chaos Scenario - stress-test system with failure scenarios",planning_artifacts,chaos-report
+tng,5-chaos,Edge Case Review,EC,20,workflows/5-chaos/edge-case-review/workflow.md,exec,false,q,,"[EC] Edge Case Review - systematic edge case identification",planning_artifacts,edge-case-report
+tng,quick-flow,Quick Spec,QS,10,workflows/quick-flow/quick-spec/workflow.md,exec,false,wesley,,"[QS] Quick Spec - rapid lightweight specification",implementation_artifacts,quick-spec
+tng,quick-flow,Quick Dev,QD,20,workflows/quick-flow/quick-dev/workflow.md,exec,false,wesley,,"[QD] Quick Dev - rapid implementation of well-defined tasks",implementation_artifacts,quick-dev
+tng,anytime,Sprint Status,SS,10,,action,false,riker,,"[SS] Sprint Status - review current sprint progress and blockers",,
+tng,anytime,Diagnose,DG,20,,action,false,crusher,,"[DG] Diagnose - investigate and diagnose a bug or issue",,
+tng,anytime,Tech Debt Assessment,TD,30,,action,false,crusher,,"[TD] Tech Debt Assessment - evaluate and classify technical debt",,
+tng,anytime,Scaffold,SC,40,,action,false,wesley,,"[SC] Scaffold - generate project structure and boilerplate",,
+tng,anytime,Rubber Duck,RD,50,,action,false,guinan,,"[RD] Rubber Duck - talk through a problem to find clarity",,
+tng,anytime,Perspective Shift,PS,60,,action,false,guinan,,"[PS] Perspective Shift - reframe a challenge from a different angle",,
+tng,anytime,Decision Reflect,DR,70,,action,false,guinan,,"[DR] Decision Reflect - examine a decision and its trade-offs",,
+tng,anytime,Devil's Advocate,DA,80,,action,false,q,,"[DA] Devil's Advocate - challenge assumptions adversarially",,
+tng,anytime,QA Automation,QA,90,,workflow,false,worf,,"[QA] QA Automation - create and validate test suites",,

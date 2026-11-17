@@ -1,0 +1,12 @@
+{
+  "owner": "dmackinn",
+  "plugins": [
+    {
+      "name": "tng",
+      "description": "TNG: Star Trek Next Generation Crew",
+      "version": "1.0.0",
+      "source": ".",
+      "skills": ["agents", "workflows", "skills"]
+    }
+  ]
+}

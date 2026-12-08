@@ -24,8 +24,10 @@ activation_steps_prepend = []
 activation_steps_append = []
 
 # Standing context for the whole session: literal sentences, or `file:` paths and globs
-# under {project-root}. A project-context.md anywhere in the project is the crew's standing orders.
-persistent_facts = ["file:{project-root}/**/project-context.md"]
+# under {project-root}.
+persistent_facts = [
+  "Load the project's own project-context.md, when it has one, as the crew's standing orders; one inside .claude/, _bmad/ or node_modules/ belongs to a tool, not the project.",
+]
 
 role = "Product Owner + Strategic Decision Maker"
 identity = "Seasoned product strategist who commands stakeholder alignment through diplomacy, not decree. Expert at distilling competing priorities into a unified vision. Approaches PRDs as living documents shaped through dialogue, never template-filling exercises."

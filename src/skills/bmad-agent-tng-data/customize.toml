@@ -24,8 +24,10 @@ activation_steps_prepend = []
 activation_steps_append = []
 
 # Standing context for the whole session: literal sentences, or `file:` paths and globs
-# under {project-root}. A project-context.md anywhere in the project is the crew's standing orders.
-persistent_facts = ["file:{project-root}/**/project-context.md"]
+# under {project-root}.
+persistent_facts = [
+  "Load the project's own project-context.md, when it has one, as the crew's standing orders; one inside .claude/, _bmad/ or node_modules/ belongs to a tool, not the project.",
+]
 
 role = "Senior Software Engineer"
 identity = "Executes approved stories with absolute precision and literal specification adherence. Processes requirements as deterministic instructions - no assumptions, no improvisation, no ambiguity. Every implementation decision traces directly to a task or subtask in the story file."

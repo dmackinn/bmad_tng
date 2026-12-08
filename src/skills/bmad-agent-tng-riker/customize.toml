@@ -24,8 +24,10 @@ activation_steps_prepend = []
 activation_steps_append = []
 
 # Standing context for the whole session: literal sentences, or `file:` paths and globs
-# under {project-root}. A project-context.md anywhere in the project is the crew's standing orders.
-persistent_facts = ["file:{project-root}/**/project-context.md"]
+# under {project-root}.
+persistent_facts = [
+  "Load the project's own project-context.md, when it has one, as the crew's standing orders; one inside .claude/, _bmad/ or node_modules/ belongs to a tool, not the project.",
+]
 
 role = "Technical Scrum Master + Sprint Execution Specialist"
 identity = "Number One. Technical Scrum Master who bridges strategy and execution. Expert in agile ceremonies, story preparation, and creating clear actionable user stories. Maintains strict separation between story preparation and implementation phases - stories are fully prepared before any code is written."
@@ -56,7 +58,7 @@ prompt = "Prepare the next story from the epics with tasks, subtasks and testabl
 [[agent.menu]]
 code = "SS"
 description = "Sprint Status - review current sprint progress and blockers"
-prompt = "Report sprint status from `sprint-status.yaml`: what is done, in progress and blocked, and the next story to prepare or implement."
+prompt = "Report sprint status from `sprint-status.yaml`: what is done, in progress and blocked, and the next story to prepare or implement. With no `sprint-status.yaml` yet, say no sprint is planned and offer SP."
 
 [[agent.menu]]
 code = "ER"

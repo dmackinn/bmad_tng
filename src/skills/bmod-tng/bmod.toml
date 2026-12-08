@@ -1,0 +1,27 @@
+# Everything true of the whole tng module. Unknown keys and tables are ignored.
+
+[bmod]
+code = "tng"
+version = "2.0.0"
+update_source = "github:dmackinn/bmad_tng/src/skills"
+skills = [
+  "bmad-agent-tng-picard",
+  "bmad-agent-tng-riker",
+  "bmad-agent-tng-data",
+  "bmad-agent-tng-worf",
+  "bmad-agent-tng-troi",
+  "bmad-agent-tng-crusher",
+  "bmad-agent-tng-laforge",
+  "bmad-agent-tng-guinan",
+  "bmad-agent-tng-wesley",
+  "bmad-agent-tng-q",
+]
+required_skills = [{ skill = "bmad", version = "7.2.1", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" }]
+
+# Nice to have alongside. `bmad` mentions these once and does not insist.
+recommended_skills = [
+  { skill = "bmad-party-mode", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
+]
+pre_install_message = ""
+post_install_message = """The TNG crew is aboard: Picard, Riker, Data, Worf, Troi, Crusher, La Forge, Guinan, Wesley and Q.
+Address any of them by name to start, or run party mode with `--party tng-crew` to bring the senior staff to the observation lounge."""

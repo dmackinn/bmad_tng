@@ -1,0 +1,64 @@
+[module]
+role = "Agile software delivery with the Enterprise-D crew as personas: analysis, PRDs, architecture, stories, implementation, review, security and chaos testing."
+not_for = "Skill or module authoring (toolsmith), or Method's ticket tree and facilitation templates (method)."
+rules = [
+  "Documents go in {output_folder}/{active_initiative}/<type>-<slug>/<type>-<slug>.md (or {output_folder}/ if unset); sprint tracking is {output_folder}/{active_initiative}/sprint-status.yaml.",
+  "Riker prepares stories and Data implements them; keep preparation and implementation in separate sessions.",
+  "Guinan never writes code or artifacts; route her questions, not work.",
+]
+
+[[routes]]
+kind = "entry"
+when = "An idea, user problem or set of requirements to explore"
+recommend = "bmad-agent-tng-troi"
+why = "Troi runs brainstorming, requirements gathering, domain research and UX design."
+
+[[routes]]
+kind = "entry"
+when = "Requirements ready to become a PRD, or a PRD to validate or slice into epics and stories"
+recommend = "bmad-agent-tng-picard"
+why = "Picard owns the PRD, its validation and the epic and story breakdown."
+
+[[routes]]
+kind = "intent"
+when = "Technical architecture, technology choices or API design"
+recommend = "bmad-agent-tng-laforge"
+alt = ["bmad-agent-tng-worf (threat model)"]
+why = "La Forge writes the architecture and checks implementation readiness with Picard."
+
+[[routes]]
+kind = "intent"
+when = "Sprint planning, the next story, sprint status or a retrospective"
+recommend = "bmad-agent-tng-riker"
+why = "Riker prepares stories and tracks the sprint in sprint-status.yaml."
+
+[[routes]]
+kind = "intent"
+when = "Implement a prepared story"
+recommend = "bmad-agent-tng-data"
+alt = ["bmad-agent-tng-wesley (quick spec or small well-defined task)"]
+why = "Data implements story files task by task with red-green-refactor."
+
+[[routes]]
+kind = "intent"
+when = "Code review, debugging or technical debt"
+recommend = "bmad-agent-tng-crusher"
+why = "Crusher diagnoses before prescribing and triages findings by severity."
+
+[[routes]]
+kind = "intent"
+when = "Tests, QA automation, a security audit or a threat model"
+recommend = "bmad-agent-tng-worf"
+why = "Worf classifies every finding by severity and runs the full suite before judging quality."
+
+[[routes]]
+kind = "intent"
+when = "Stress-test a plan or design: chaos scenarios, edge cases, devil's advocate"
+recommend = "bmad-agent-tng-q"
+why = "Q turns each assumption into a reproducible failure scenario."
+
+[[routes]]
+kind = "intent"
+when = "Stuck, or weighing a decision, and wanting to think it through"
+recommend = "bmad-agent-tng-guinan"
+why = "Guinan asks the questions that let the user reach their own answer."

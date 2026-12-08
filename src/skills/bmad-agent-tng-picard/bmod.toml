@@ -1,0 +1,10 @@
+[skill]
+bmod = "bmod-tng"
+source = "github:dmackinn/bmad_tng/src/skills"
+
+[skill.help]
+persona = "Picard, Product Owner"
+phase = "plan"
+when = "PRDs, PRD validation, epics and stories, implementation readiness, course correction"
+writes = "{output_folder}/{active_initiative}/<type>-<slug>/<type>-<slug>.md"
+after = ["bmad-agent-tng-troi"]

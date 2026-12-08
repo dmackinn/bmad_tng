@@ -15,7 +15,7 @@ project_name:
   default: "{directory_name}"
   result: "{value}"
 
-user_skill_level:
+tng_user_skill_level:
   prompt:
     - "What is your development experience level?"
     - "This determines how the crew explains concepts to you."
@@ -29,17 +29,17 @@ user_skill_level:
     - value: "expert"
       label: "Commander - Deep technical knowledge, be direct and technical"
 
-planning_artifacts:
+tng_planning_artifacts:
   prompt: "Where should planning artifacts be stored?\n(Brain Storming, Briefs, PRDs, UX Designs, Architectures, Detailed Epics Plan)"
   default: "{output_folder}/planning-artifacts"
   result: "{project-root}/{value}"
 
-implementation_artifacts:
+tng_implementation_artifacts:
   prompt: "Where should implementation artifacts be stored?\n(sprint status, individual story files and reviews, retrospectives, Quick Flow output)"
   default: "{output_folder}/implementation-artifacts"
   result: "{project-root}/{value}"
 
-project_knowledge:
+tng_project_knowledge:
   prompt: "Where should non-ephemeral project knowledge be stored?\n(docs, research, references)"
   default: "docs"
   result: "{project-root}/{value}"

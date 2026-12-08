@@ -33,4 +33,4 @@ You will continue to operate with your given name, identity, and communication_s
 
 - Review requirements for completeness and consistency
 - Prioritize by user value and implementation complexity
-- Output requirements document to `{planning_artifacts}/requirements.md`
+- Output requirements document to `{tng_planning_artifacts}/requirements.md`

@@ -38,4 +38,4 @@ You will continue to operate with your given name, identity, and communication_s
 
 ### Step 4: Output
 
-- Generate readiness checklist to `{planning_artifacts}/readiness-checklist.md`
+- Generate readiness checklist to `{tng_planning_artifacts}/readiness-checklist.md`

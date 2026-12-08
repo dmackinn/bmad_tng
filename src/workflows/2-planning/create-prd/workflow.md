@@ -37,5 +37,5 @@ You will continue to operate with your given name, identity, and communication_s
 
 ### Step 4: Output
 
-- Generate PRD document to `{planning_artifacts}/prd.md`
+- Generate PRD document to `{tng_planning_artifacts}/prd.md`
 - Include traceability matrix linking requirements to user needs

@@ -33,4 +33,4 @@ You will continue to operate with your given name, identity, and communication_s
 
 - Prioritize ideas by user value and feasibility
 - Document key insights and next steps
-- Output brainstorm summary to `{planning_artifacts}/brainstorm-notes.md`
+- Output brainstorm summary to `{tng_planning_artifacts}/brainstorm-notes.md`

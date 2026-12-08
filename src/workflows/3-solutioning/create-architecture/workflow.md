@@ -38,5 +38,5 @@ You will continue to operate with your given name, identity, and communication_s
 
 ### Step 4: Output
 
-- Generate architecture document to `{planning_artifacts}/architecture.md`
+- Generate architecture document to `{tng_planning_artifacts}/architecture.md`
 - Include system diagrams and component specifications

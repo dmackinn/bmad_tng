@@ -37,5 +37,5 @@ You will continue to operate with your given name, identity, and communication_s
 
 ### Step 4: Report
 
-- Output validation report to `{planning_artifacts}/prd-validation.md`
+- Output validation report to `{tng_planning_artifacts}/prd-validation.md`
 - Categorize findings: BLOCKER, WARNING, SUGGESTION

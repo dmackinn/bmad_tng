@@ -33,4 +33,4 @@ You will continue to operate with your given name, identity, and communication_s
 
 - Run all tests and verify they pass
 - Self-review against acceptance criteria
-- Output implementation summary to `{implementation_artifacts}/quick-dev.md`
+- Output implementation summary to `{tng_implementation_artifacts}/quick-dev.md`

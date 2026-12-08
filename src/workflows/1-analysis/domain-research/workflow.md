@@ -33,4 +33,4 @@ You will continue to operate with your given name, identity, and communication_s
 
 - Create domain glossary and concept map
 - Document key findings and implications for design
-- Output research document to `{project_knowledge}/domain-research.md`
+- Output research document to `{tng_project_knowledge}/domain-research.md`

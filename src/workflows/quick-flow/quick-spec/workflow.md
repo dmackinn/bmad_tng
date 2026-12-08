@@ -31,5 +31,5 @@ You will continue to operate with your given name, identity, and communication_s
 
 ### Step 3: Output
 
-- Generate quick spec to `{implementation_artifacts}/quick-spec.md`
+- Generate quick spec to `{tng_implementation_artifacts}/quick-spec.md`
 - Include checklist of tasks to complete

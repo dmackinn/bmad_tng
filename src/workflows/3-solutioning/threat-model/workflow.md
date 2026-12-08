@@ -39,4 +39,4 @@ You will continue to operate with your given name, identity, and communication_s
 
 - Propose mitigations for each threat
 - Identify residual risks after mitigation
-- Output threat model to `{planning_artifacts}/threat-model.md`
+- Output threat model to `{tng_planning_artifacts}/threat-model.md`

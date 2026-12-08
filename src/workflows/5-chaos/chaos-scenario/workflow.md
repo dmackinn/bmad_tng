@@ -39,4 +39,4 @@ You will continue to operate with your given name, identity, and communication_s
 
 - Propose resilience improvements
 - Prioritize by blast radius and likelihood
-- Output chaos report to `{planning_artifacts}/chaos-report.md`
+- Output chaos report to `{tng_planning_artifacts}/chaos-report.md`

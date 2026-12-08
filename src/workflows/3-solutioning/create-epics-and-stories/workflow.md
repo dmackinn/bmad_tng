@@ -37,5 +37,5 @@ You will continue to operate with your given name, identity, and communication_s
 
 ### Step 4: Output
 
-- Generate epics and stories document to `{planning_artifacts}/epics-and-stories.md`
+- Generate epics and stories document to `{tng_planning_artifacts}/epics-and-stories.md`
 - Include dependency graph and suggested implementation order

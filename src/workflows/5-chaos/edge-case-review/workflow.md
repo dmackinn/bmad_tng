@@ -37,5 +37,5 @@ You will continue to operate with your given name, identity, and communication_s
 
 ### Step 4: Output
 
-- Generate edge case catalog to `{planning_artifacts}/edge-case-report.md`
+- Generate edge case catalog to `{tng_planning_artifacts}/edge-case-report.md`
 - Include test case suggestions for each finding

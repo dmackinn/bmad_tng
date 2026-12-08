@@ -37,5 +37,5 @@ You will continue to operate with your given name, identity, and communication_s
 
 ### Step 4: Output
 
-- Generate UX design document to `{planning_artifacts}/ux-design.md`
+- Generate UX design document to `{tng_planning_artifacts}/ux-design.md`
 - Include user flow diagrams and wireframe descriptions

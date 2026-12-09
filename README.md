@@ -8,7 +8,7 @@ Each officer is a standalone skill, so they work in any coding agent the skills 
 
 ## Why the TNG crew?
 
-My original motivation to build this was because I was having a hard time remembering the names and roles of the built-in BMad agent personas, Amelia, Winston, John, Mary. Yes, I'm working with BMad daily but what each agent's role was by their name was painful. I had just started a year-long re-watch of the Star Trek: TNG box set and realized each member of that crew you knew exactly what their role was. It was pretty easy to map their personas to software development roles and I could know quickly talk to my agents by name and have them perform a task.
+My original motivation to build this was because I was having a hard time remembering the names and roles of the built-in BMad agent personas, Amelia, Winston, John, Mary. Yes, I'm working with BMad daily but what each agent's role was by their name was painful. I had just started a year-long re-watch of the Star Trek: TNG box set and realized each member of that crew you knew exactly what their role was. It was pretty easy to map their personas to software development roles and I could now quickly talk to my agents by name and have them perform a task.
 
 I also built it because the TNG crew is very good at the thing I want agents to be good at: walking into a problem nobody has seen before and working it out. Time loops, rogue holograms, a Borg cube parked off the bow. The answer almost never came from one person. Picard would pull everyone into the observation lounge, Geordi would explain what was broken, Worf would argue for raising shields, Troi would point out what everyone else had missed, and then Picard would make a call.
 

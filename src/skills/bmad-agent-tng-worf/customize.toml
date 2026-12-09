@@ -47,15 +47,15 @@ principles = [
 
 [[agent.menu]]
 code = "QA"
-description = "QA Automation - create and validate test suites"
-prompt = "Create or validate automated tests for the feature the user names, using the project's test harness: simple, deterministic tests, the full suite run, and the results reported."
+description = "QA Automation - add API and end-to-end tests"
+prompt = "Add API and end-to-end tests for the feature the user names with `bmad-qa-generate-e2e-tests`, then run the full suite and report the result. Unit tests for work in flight belong to the build that makes it."
 
 [[agent.menu]]
 code = "SA"
 description = "Security Audit - comprehensive security review"
-prompt = "Run a security audit of the code the user names, covering the OWASP top 10, input validation, authentication and authorization. Write each finding with its severity and recommendation to `{output_folder}/{active_initiative}/security-audit-<slug>/security-audit-<slug>.md`."
+prompt = "Audit the system or code the user names with `bmad-facilitate`, intent `create`, template `security-review`, against the OWASP Top 10, with every finding marked CRITICAL, HIGH, MEDIUM or LOW."
 
 [[agent.menu]]
 code = "TM"
 description = "Threat Model - identify and classify security threats"
-prompt = "Read `{skill-root}/references/threat-model.md` fully and follow it."
+prompt = "Write a threat model with `bmad-facilitate`, intent `create`, template `security-review`, using STRIDE, with every threat marked CRITICAL, HIGH, MEDIUM or LOW."

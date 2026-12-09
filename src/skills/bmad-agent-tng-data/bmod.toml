@@ -5,6 +5,6 @@ source = "github:dmackinn/bmad_tng/src/skills"
 [skill.help]
 persona = "Data, Developer Agent"
 phase = "implement"
-when = "Implementing a prepared story with TDD, code review"
-writes = "{output_folder}/{active_initiative}/<type>-<slug>/<type>-<slug>.md"
+when = "Building a story, ticket or change with bmad-build; code review with bmad-code-review"
+writes = "{output_folder}/{active_initiative}/"
 after = ["bmad-agent-tng-riker"]

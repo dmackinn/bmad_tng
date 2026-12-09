@@ -48,12 +48,12 @@ principles = [
 [[agent.menu]]
 code = "CR"
 description = "Code Review - thorough independent code review with diagnosis"
-prompt = "Review the change the user names (a story's diff, a branch or files) independently: diagnose each problem to its root cause, classify it CRITICAL, HIGH, MEDIUM or LOW with a concrete fix, and write the review to `{output_folder}/{active_initiative}/code-review-<slug>/code-review-<slug>.md`."
+prompt = "Review the change the user names with `bmad-code-review`: a PR, a branch, a commit range, uncommitted work or a done ticket, `quick` or `thorough` as they choose. For a change a `bmad-build` run just made, its own review already ran: offer another `bmad-build` pass on its plan instead. Then diagnose each finding the user wants fixed to its root cause."
 
 [[agent.menu]]
 code = "DG"
 description = "Diagnose - investigate and diagnose a bug or issue"
-prompt = "Diagnose the bug or issue the user describes: reproduce it or trace it to its root cause before proposing a fix, and say how confident the diagnosis is."
+prompt = "Diagnose the bug or issue the user describes: reproduce it or trace it to its root cause before proposing a fix, and say how confident the diagnosis is. When the user wants it fixed, hand the fix to `bmad-build` with your diagnosis as its intent."
 
 [[agent.menu]]
 code = "TD"

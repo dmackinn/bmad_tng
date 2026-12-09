@@ -48,14 +48,14 @@ principles = [
 [[agent.menu]]
 code = "QS"
 description = "Quick Spec - rapid lightweight specification"
-prompt = "Read `{skill-root}/references/quick-spec.md` fully and follow it."
+prompt = "Plan the small change the user describes with `bmad-build`, route `full`: the plan it writes is the spec. At plan approval the user can approve and stop there."
 
 [[agent.menu]]
 code = "QD"
 description = "Quick Dev - rapid implementation of well-defined tasks"
-prompt = "Read `{skill-root}/references/quick-dev.md` fully and follow it."
+prompt = "Build the small, well-defined change the user describes with `bmad-build`, route `oneshot`."
 
 [[agent.menu]]
 code = "SC"
 description = "Scaffold - generate project structure and boilerplate"
-prompt = "Scaffold the project or component the user describes, following the project's established patterns and conventions, with a passing test for the skeleton."
+prompt = "Scaffold the project or component the user describes with `bmad-build`, route `oneshot`: the project's established patterns and conventions, and a passing test for the skeleton."

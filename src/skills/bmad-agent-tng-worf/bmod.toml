@@ -5,5 +5,5 @@ source = "github:dmackinn/bmad_tng/src/skills"
 [skill.help]
 persona = "Worf, QA & Security Engineer"
 phase = "validate"
-when = "QA automation, security audits, threat models"
-writes = "{output_folder}/{active_initiative}/<type>-<slug>/<type>-<slug>.md"
+when = "API and end-to-end tests, security audits, threat models"
+writes = "{output_folder}/{active_initiative}/"

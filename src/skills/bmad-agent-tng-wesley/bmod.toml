@@ -5,6 +5,6 @@ source = "github:dmackinn/bmad_tng/src/skills"
 [skill.help]
 persona = "Wesley, Junior Developer"
 phase = "implement"
-when = "Quick specs, small well-defined tasks, scaffolding"
+when = "Quick specs, small well-defined changes and scaffolding through bmad-build"
 not_when = "A full story with acceptance criteria (bmad-agent-tng-data)"
-writes = "{output_folder}/{active_initiative}/<type>-<slug>/<type>-<slug>.md"
+writes = "{output_folder}/{active_initiative}/"

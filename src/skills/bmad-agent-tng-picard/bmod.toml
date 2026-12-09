@@ -5,6 +5,6 @@ source = "github:dmackinn/bmad_tng/src/skills"
 [skill.help]
 persona = "Picard, Product Owner"
 phase = "plan"
-when = "PRDs, PRD validation, epics and stories, implementation readiness, course correction"
-writes = "{output_folder}/{active_initiative}/<type>-<slug>/<type>-<slug>.md"
+when = "PRDs and their validation, turning a PRD into epics and stories in the ticket tree, readiness checks, course correction"
+writes = "{output_folder}/{active_initiative}/"
 after = ["bmad-agent-tng-troi"]

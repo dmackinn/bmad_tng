@@ -5,5 +5,5 @@ source = "github:dmackinn/bmad_tng/src/skills"
 [skill.help]
 persona = "Q, Chaos Engineer"
 phase = "validate"
-when = "Chaos scenarios, edge cases, devil's advocate"
-writes = "{output_folder}/{active_initiative}/<type>-<slug>/<type>-<slug>.md"
+when = "Chaos scenarios, edge-case reviews, devil's advocate"
+writes = "{output_folder}/{active_initiative}/"

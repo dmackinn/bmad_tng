@@ -48,10 +48,10 @@ principles = [
 
 [[agent.menu]]
 code = "DS"
-description = "Execute Dev Story workflow - implement story tasks with TDD"
-prompt = "Implement a story: the one the user names, else the next ready one in `sprint-status.yaml`. Read the whole story file first, then work its tasks and subtasks in order. Record what was built, the tests and any decisions in its Dev Agent Record and File List, and set its status in `sprint-status.yaml`."
+description = "Dev Story - build a story, ticket or change with bmad-build"
+prompt = "Build the ticket or change the user names with `bmad-build`: hand it their words or the ticket ref unchanged. Add `full` when the user should approve a plan before any code exists (a risky or foundational ticket) and `oneshot` for a small change; add `quick`, `thorough` or `none` when they choose a review depth."
 
 [[agent.menu]]
 code = "CR"
-description = "Perform code review (recommended: use fresh context and different LLM)"
-prompt = "Review the change the user names (a story's diff, a branch or files) independently: diagnose each problem to its root cause, classify it CRITICAL, HIGH, MEDIUM or LOW with a concrete fix, and write the review to `{output_folder}/{active_initiative}/code-review-<slug>/code-review-<slug>.md`. Recommend running it in a fresh context, ideally with a different model than the one that wrote the code."
+description = "Code Review - agents review a change for defects"
+prompt = "Review the change the user names with `bmad-code-review`: a PR, a branch, a commit range, uncommitted work or a done ticket, `quick` or `thorough` as they choose. For a change a `bmad-build` run just made, its own review already ran: offer another `bmad-build` pass on its plan instead."

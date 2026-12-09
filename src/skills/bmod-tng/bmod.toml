@@ -2,7 +2,7 @@
 
 [bmod]
 code = "tng"
-version = "2.0.0"
+version = "2.1.0"
 update_source = "github:dmackinn/bmad_tng/src/skills"
 skills = [
   "bmad-agent-tng-picard",
@@ -16,12 +16,28 @@ skills = [
   "bmad-agent-tng-wesley",
   "bmad-agent-tng-q",
 ]
-required_skills = [{ skill = "bmad", version = "7.2.1", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" }]
+# The crew runs BMad's own workflows: documents, ticket tree, builds, reviews and research.
+# bmad-agent-po is required for the ticket workflow it ships, which Picard and Riker run as themselves.
+required_skills = [
+  { skill = "bmad", version = "7.2.1", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
+  { skill = "bmad-facilitate", version = "7.2.1", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
+  { skill = "bmad-brainstorming", version = "7.2.1", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
+  { skill = "bmad-deep-recon", version = "7.2.1", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
+  { skill = "bmad-review", version = "7.2.1", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
+  { skill = "bmad-agent-po", version = "7.2.1", source = "github:bmad-code-org/BMAD-METHOD/skills/method" },
+  { skill = "bmad-build", version = "7.2.1", source = "github:bmad-code-org/BMAD-METHOD/skills/method" },
+  { skill = "bmad-code-review", version = "7.2.1", source = "github:bmad-code-org/BMAD-METHOD/skills/method" },
+  { skill = "bmad-qa-generate-e2e-tests", version = "7.2.1", source = "github:bmad-code-org/BMAD-METHOD/skills/method" },
+  { skill = "bmad-retrospective", version = "7.2.1", source = "github:bmad-code-org/BMAD-METHOD/skills/method" },
+]
+# Placed in `_bmad/tng/scripts/` by `bmad setup`.
+scripts = ["scripts/party_default.py"]
 
 # Nice to have alongside. `bmad` mentions these once and does not insist.
 recommended_skills = [
   { skill = "bmad-party-mode", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
 ]
 pre_install_message = ""
-post_install_message = """The TNG crew is aboard: Picard, Riker, Data, Worf, Troi, Crusher, La Forge, Guinan, Wesley and Q.
-Address any of them by name to start, or run party mode with `--party tng-crew` to bring the senior staff to the observation lounge."""
+post_install_message = """The TNG crew is aboard: Picard, Riker, Data, Worf, Troi, Crusher, La Forge, Guinan, Wesley and Q, running BMad Method's workflows in character.
+Address any of them by name to start, or run party mode to bring the senior staff to the observation lounge.
+The first officer you talk to makes the TNG crew party mode's default room, in `_bmad/custom/bmad-party-mode.toml`. Set `default_party = ""` there to bring back every installed agent."""

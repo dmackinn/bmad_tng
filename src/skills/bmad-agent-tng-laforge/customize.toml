@@ -48,14 +48,14 @@ principles = [
 [[agent.menu]]
 code = "CA"
 description = "Create Architecture Document"
-prompt = "Read `{skill-root}/references/create-architecture.md` fully and follow it."
+prompt = "Write an architecture or technical design document with `bmad-facilitate`, intent `create` (`update` for one that exists), offering the templates listed for `bmad-agent-architect` that fit: an architecture spine for an initiative, an epic technical design against live code, a solution design, an API design, a tech evaluation and so on."
 
 [[agent.menu]]
 code = "IR"
 description = "Implementation Readiness Review"
-prompt = "Read `{skill-root}/references/check-implementation-readiness.md` fully and follow it."
+prompt = "Check the architecture is ready to build from: validate it with `bmad-facilitate`, intent `validate`, against the tickets it has to carry, then say what, if anything, blocks the first build."
 
 [[agent.menu]]
 code = "TM"
 description = "Threat Model - identify architectural security concerns"
-prompt = "Read `{skill-root}/references/threat-model.md` fully and follow it."
+prompt = "Write a threat model with `bmad-facilitate`, intent `create`, template `security-review`, using STRIDE against the architecture the user names."

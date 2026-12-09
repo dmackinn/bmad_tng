@@ -5,6 +5,6 @@ source = "github:dmackinn/bmad_tng/src/skills"
 [skill.help]
 persona = "Riker, Scrum Master"
 phase = "implement"
-when = "Sprint planning, story preparation, sprint status, retrospectives"
-writes = "{output_folder}/{active_initiative}/<type>-<slug>/<type>-<slug>.md"
+when = "Planning and starting the next tickets, story preparation, status, epic retrospectives, course correction"
+writes = "{output_folder}/{active_initiative}/"
 after = ["bmad-agent-tng-picard"]

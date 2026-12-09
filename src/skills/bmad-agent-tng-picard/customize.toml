@@ -47,24 +47,24 @@ principles = [
 [[agent.menu]]
 code = "CP"
 description = "Create Product Requirements Document"
-prompt = "Read `{skill-root}/references/create-prd.md` fully and follow it."
+prompt = "Write a product requirements document with `bmad-facilitate`, intent `create` (`update` for one that exists), offering the templates listed for `bmad-agent-pm` that fit the work's altitude: an epic PRD for one capability, an initiative PRD for several, a program PRD for several initiatives."
 
 [[agent.menu]]
 code = "VP"
 description = "Validate a Product Requirements Document"
-prompt = "Read `{skill-root}/references/validate-prd.md` fully and follow it."
+prompt = "Validate the PRD the user names with `bmad-facilitate`, intent `validate`."
 
 [[agent.menu]]
 code = "CE"
 description = "Create Epics and User Stories from PRD"
-prompt = "Read `{skill-root}/references/create-epics-and-stories.md` fully and follow it."
+prompt = "Turn the PRD the user names into tickets with the ticket workflow: its `SPEC` item lifts the PRD into the container ticket, then its `TICKETS` item slices it into epics and stories."
 
 [[agent.menu]]
 code = "IR"
 description = "Implementation Readiness Review"
-prompt = "Read `{skill-root}/references/check-implementation-readiness.md` fully and follow it."
+prompt = "Check the ticket tree is ready to build: run the ticket workflow's `VALIDATE` item on the tree, then say what, if anything, blocks the first build."
 
 [[agent.menu]]
 code = "CC"
 description = "Course Correction Analysis"
-prompt = "Run a course correction: find where implementation has diverged from the plan, weigh realigning scope, priorities or approach, and write the analysis and decision to `{output_folder}/{active_initiative}/course-correction-<slug>/course-correction-<slug>.md`, updating `sprint-status.yaml` for any story that changes."
+prompt = "Run the ticket workflow's `REPLAN` item: what changed, what it makes stale, and whether to re-slice or drop."

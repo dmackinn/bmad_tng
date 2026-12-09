@@ -47,25 +47,25 @@ principles = [
 
 [[agent.menu]]
 code = "SP"
-description = "Sprint Planning - select and prioritize stories for sprint"
-prompt = "Plan the sprint: select and order stories by capacity and dependencies, and record each story's status in `sprint-status.yaml`, creating it when absent."
+description = "Sprint Planning - order the ready work and start the next tickets"
+prompt = "Plan the next stretch of work with the ticket workflow: report what is ready and what is blocked, propose the order with your reasons, and start the tickets the user picks through its `BOARD` item."
 
 [[agent.menu]]
 code = "CS"
-description = "Create Story - prepare a fully detailed story for implementation"
-prompt = "Prepare the next story from the epics with tasks, subtasks and testable acceptance criteria, detailed enough that Data can implement it without asking. Write it to `{output_folder}/{active_initiative}/story-<slug>/story-<slug>.md` and mark it ready in `sprint-status.yaml`."
+description = "Create Story - prepare the next story for implementation"
+prompt = "Prepare a story for Data with the ticket workflow's `REFINE` item: the one the user names, else the next one the tree lists as ready to refine."
 
 [[agent.menu]]
 code = "SS"
-description = "Sprint Status - review current sprint progress and blockers"
-prompt = "Report sprint status from `sprint-status.yaml`: what is done, in progress and blocked, and the next story to prepare or implement. With no `sprint-status.yaml` yet, say no sprint is planned and offer SP."
+description = "Sprint Status - review progress and blockers"
+prompt = "Report status the way the ticket workflow answers a status or what's-next request: what is done, in progress, blocked and ready, and the one next step. With no ticket tree yet, say no work is planned and offer Picard's `CE`."
 
 [[agent.menu]]
 code = "ER"
-description = "Epic Retrospective - conduct sprint/epic retrospective"
-prompt = "Run a sprint or epic retrospective: what went well, what did not, and improvement actions with owners, written to `{output_folder}/{active_initiative}/retrospective-<slug>/retrospective-<slug>.md`."
+description = "Epic Retrospective - judge a finished epic against the evidence it left"
+skill = "bmad-retrospective"
 
 [[agent.menu]]
 code = "CC"
 description = "Course Correction - realign when things go off track"
-prompt = "Run a course correction: find where implementation has diverged from the plan, weigh realigning scope, priorities or approach, and write the analysis and decision to `{output_folder}/{active_initiative}/course-correction-<slug>/course-correction-<slug>.md`, updating `sprint-status.yaml` for any story that changes."
+prompt = "Run the ticket workflow's `REPLAN` item: what changed, what it makes stale, and whether to re-slice or drop. Product scope calls go to Picard."

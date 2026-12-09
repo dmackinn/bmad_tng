@@ -1,9 +1,9 @@
 [module]
 role = "Agile software delivery with the Enterprise-D crew as personas: analysis, PRDs, architecture, stories, implementation, review, security and chaos testing."
-not_for = "Skill or module authoring (toolsmith), or Method's ticket tree and facilitation templates (method)."
+not_for = "Skill or module authoring (toolsmith)."
 rules = [
-  "Documents go in {output_folder}/{active_initiative}/<type>-<slug>/<type>-<slug>.md (or {output_folder}/ if unset); sprint tracking is {output_folder}/{active_initiative}/sprint-status.yaml.",
-  "Riker prepares stories and Data implements them; keep preparation and implementation in separate sessions.",
+  "The crew runs BMad Method's workflows in character: documents through bmad-facilitate, the ticket tree through the ticket workflow in bmad-agent-po, builds and reviews through bmad-build and bmad-code-review. Route to the officer, not to BMad's own agents.",
+  "Riker prepares stories and Data builds them; a build or a review runs best in a fresh session.",
   "Guinan never writes code or artifacts; route her questions, not work.",
 ]
 
@@ -17,7 +17,7 @@ why = "Troi runs brainstorming, requirements gathering, domain research and UX d
 kind = "entry"
 when = "Requirements ready to become a PRD, or a PRD to validate or slice into epics and stories"
 recommend = "bmad-agent-tng-picard"
-why = "Picard owns the PRD, its validation and the epic and story breakdown."
+why = "Picard owns the PRD, its validation and slicing it into epics and stories in the ticket tree."
 
 [[routes]]
 kind = "intent"
@@ -28,16 +28,16 @@ why = "La Forge writes the architecture and checks implementation readiness with
 
 [[routes]]
 kind = "intent"
-when = "Sprint planning, the next story, sprint status or a retrospective"
+when = "Planning and starting the next tickets, the next story, status or an epic retrospective"
 recommend = "bmad-agent-tng-riker"
-why = "Riker prepares stories and tracks the sprint in sprint-status.yaml."
+why = "Riker runs the board, prepares stories and leads retrospectives on the ticket tree."
 
 [[routes]]
 kind = "intent"
-when = "Implement a prepared story"
+when = "Build a story, ticket or change"
 recommend = "bmad-agent-tng-data"
 alt = ["bmad-agent-tng-wesley (quick spec or small well-defined task)"]
-why = "Data implements story files task by task with red-green-refactor."
+why = "Data hands the work to bmad-build and reads the result from its plan."
 
 [[routes]]
 kind = "intent"

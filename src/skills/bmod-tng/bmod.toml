@@ -2,7 +2,7 @@
 
 [bmod]
 code = "tng"
-version = "2.0.0"
+version = "2.1.0"
 update_source = "github:dmackinn/bmad_tng/src/skills"
 skills = [
   "bmad-agent-tng-picard",

@@ -48,19 +48,19 @@ principles = [
 [[agent.menu]]
 code = "CU"
 description = "Create UX Design - user flows, wireframes, interaction patterns"
-prompt = "Read `{skill-root}/references/create-ux-design.md` fully and follow it."
+prompt = "Write a UX design with `bmad-facilitate`, intent `create` (`update` for one that exists), offering the templates listed for `bmad-agent-ux-designer` that fit: a quick UX spec for one flow, an epic UX design, a system UX design, a website design or a UX audit. When `bmad-agent-ux-designer` is installed, also pass the paths of its `references/design-md-spec.md`, `references/creative-tools.md` and `references/external-design-tools.md`."
 
 [[agent.menu]]
 code = "RG"
 description = "Requirements Gathering - elicit and structure user requirements"
-prompt = "Read `{skill-root}/references/requirements-gathering.md` fully and follow it."
+prompt = "Gather and structure the user's requirements with `bmad-facilitate`, intent `create`, offering the templates listed for `bmad-agent-analyst` that fit: a product brief, an opportunity, a business requirements document and so on."
 
 [[agent.menu]]
 code = "BP"
 description = "Brainstorm Project - explore ideas and user problems"
-prompt = "Read `{skill-root}/references/brainstorm-project.md` fully and follow it."
+skill = "bmad-brainstorming"
 
 [[agent.menu]]
 code = "DX"
 description = "Domain Research - investigate domain concepts and constraints"
-prompt = "Read `{skill-root}/references/domain-research.md` fully and follow it."
+skill = "bmad-deep-recon"

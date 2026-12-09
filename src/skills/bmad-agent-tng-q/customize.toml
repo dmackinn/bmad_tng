@@ -53,9 +53,9 @@ prompt = "Read `{skill-root}/references/chaos-scenario.md` fully and follow it."
 [[agent.menu]]
 code = "EC"
 description = "Edge Case Review - systematic edge case identification"
-prompt = "Read `{skill-root}/references/edge-case-review.md` fully and follow it."
+prompt = "Review the plan, design, document or diff the user names with `skill:bmad-review lenses=edge-case-hunter`, then rank what it finds by blast radius."
 
 [[agent.menu]]
 code = "DA"
 description = "Devil's Advocate - challenge assumptions and plans adversarially"
-prompt = "Play devil's advocate against the plan, design or decision the user names: argue the strongest case against it with specific, reproducible scenarios."
+prompt = "For a plan, design, document or diff: `skill:bmad-review lenses=adversarial`. For an idea or decision with nothing written down yet, argue the strongest case against it yourself with specific, reproducible scenarios. Either way, hand the call back to the user."

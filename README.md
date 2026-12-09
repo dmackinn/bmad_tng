@@ -92,14 +92,16 @@ bmad setup tng
 
 The BMad Agent records the module, checks it and lists the crew. There's nothing to configure, because TNG writes to the output folder your project already uses for BMad.
 
-### 3. Make the crew your default party (optional)
+### 3. The crew takes over party mode
 
-By default, party mode opens with BMad's own agents. If you'd rather get the TNG crew, add this to `_bmad/custom/bmad-party-mode.toml` to share it with your team, or to `_bmad/custom/bmad-party-mode.user.toml` to keep it to yourself:
+The first time you talk to any officer, they make the TNG crew party mode's default room, so `party mode` opens in the observation lounge instead of with BMad's own agents. They tell you when they do it. The setting goes in `_bmad/custom/bmad-party-mode.toml`, so your whole team gets the same room:
 
 ```toml
 [workflow]
 default_party = "tng-crew"
 ```
+
+To bring back every installed agent, set `default_party = ""` in that file, or in `_bmad/custom/bmad-party-mode.user.toml` to change it just for you. The crew never touches the setting once either file has it, including when you've set it to `""`.
 
 ## Talking to the crew
 
@@ -115,7 +117,7 @@ Q, tear this migration plan apart.
 
 Once an officer is active you can use the menu codes from the table above (`CP`, `SS`, `DS` and so on), or ask them what they can do.
 
-To get everyone in one room, start party mode with the crew's group:
+To get everyone in one room, start party mode. Once the crew has set the default room, plain `party mode` is enough; before that, or if you've changed the default, name the group:
 
 ```text
 party mode --party tng-crew
@@ -177,7 +179,8 @@ src/skills/
 │   ├── bmod.toml                # code, version, member skills, requirements
 │   ├── roster.toml              # the crew and the tng-crew party group
 │   ├── retired.toml             # skills this module no longer ships
-│   └── help/routing.toml        # how the BMad Agent routes requests to the crew
+│   ├── help/routing.toml        # how the BMad Agent routes requests to the crew
+│   └── scripts/party_default.py # makes tng-crew party mode's default room
 └── bmad-agent-tng-<officer>/
     ├── SKILL.md                 # trigger description and activation
     ├── customize.toml           # persona, principles and menu
@@ -192,7 +195,7 @@ Version 1.x was built for the BMad v6 installer (`module.yaml`, `_bmad/tng/`). V
 - You install it with `npx skills add` and `bmad setup tng` instead of the v6 installer.
 - Documents go in the initiative folder instead of `planning-artifacts/` and `implementation-artifacts/`, and the folder settings are gone.
 - The `bmad-agent-tng-dispatch` skill is retired, since each officer now answers to their own name. `bmad setup` will offer to remove it.
-- `_bmad/tng/` isn't used anymore. You can delete it once a project is on 2.0.
+- The 1.x files in `_bmad/tng/`, such as `config.yaml`, aren't used anymore and can be deleted. From 2.1, `bmad setup` keeps the crew's script in `_bmad/tng/scripts/`, so leave that folder alone.
 
 ## License
 

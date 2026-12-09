@@ -17,6 +17,8 @@ skills = [
   "bmad-agent-tng-q",
 ]
 required_skills = [{ skill = "bmad", version = "7.2.1", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" }]
+# Placed in `_bmad/tng/scripts/` by `bmad setup`.
+scripts = ["scripts/party_default.py"]
 
 # Nice to have alongside. `bmad` mentions these once and does not insist.
 recommended_skills = [
@@ -24,4 +26,5 @@ recommended_skills = [
 ]
 pre_install_message = ""
 post_install_message = """The TNG crew is aboard: Picard, Riker, Data, Worf, Troi, Crusher, La Forge, Guinan, Wesley and Q.
-Address any of them by name to start, or run party mode with `--party tng-crew` to bring the senior staff to the observation lounge."""
+Address any of them by name to start, or run party mode to bring the senior staff to the observation lounge.
+The first officer you talk to makes the TNG crew party mode's default room, in `_bmad/custom/bmad-party-mode.toml`. Set `default_party = ""` there to bring back every installed agent."""

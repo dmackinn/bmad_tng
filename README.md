@@ -4,7 +4,7 @@
 
 TNG is a [BMad Method](https://github.com/bmad-code-org/BMAD-METHOD) module that adds the senior staff of the *Enterprise-D* to your project as AI agents. Each officer has a job on the delivery team. Picard is the product owner, Riker runs the sprint, Data writes the code, Worf handles QA and security, and so on down the table. Q is also here, mostly to break your plans.
 
-Each officer is a standalone skill, so they work in any coding agent the skills CLI supports (Claude Code, Cursor, Codex and others). They plug into BMad v7's config, customization and party mode like any other BMad agent.
+Each officer is a standalone skill, so they work in any coding agent the skills CLI supports (Claude Code, Cursor, Codex and others). They plug into BMad v7's config, customization and party mode like any other BMad agent, and they do the work with BMad Method's own workflows: PRDs and architecture through `bmad-facilitate`, the ticket tree, `bmad-build`, `bmad-code-review` and the rest. You get BMad's process with the Enterprise crew doing the talking.
 
 ## Why the TNG crew?
 
@@ -29,11 +29,11 @@ And everyone already knows them, models included. You don't need pages of prompt
 | | Officer | Role | Menu codes |
 |---|---|---|---|
 | ☕ | **Picard** | Product Owner | `CP` create a PRD · `VP` validate a PRD · `CE` epics and stories · `IR` implementation readiness · `CC` course correction |
-| 🪑 | **Riker** *(Number One)* | Scrum Master | `SP` sprint planning · `CS` prepare the next story · `SS` sprint status · `ER` retrospective · `CC` course correction |
-| 🤖 | **Data** | Developer | `DS` implement a story with TDD · `CR` code review |
+| 🪑 | **Riker** *(Number One)* | Scrum Master | `SP` plan and start the next tickets · `CS` prepare the next story · `SS` status · `ER` epic retrospective · `CC` course correction |
+| 🤖 | **Data** | Developer | `DS` build a story or change · `CR` code review |
 | 👁️ | **La Forge** *(Geordi)* | Architect | `CA` architecture document · `IR` implementation readiness · `TM` threat model |
 | 💜 | **Troi** *(Deanna)* | UX Designer & Analyst | `BP` brainstorm · `RG` requirements gathering · `DX` domain research · `CU` UX design |
-| 🛡️ | **Worf** | QA & Security Engineer | `QA` test automation · `SA` security audit · `TM` threat model |
+| 🛡️ | **Worf** | QA & Security Engineer | `QA` API and end-to-end tests · `SA` security audit · `TM` threat model |
 | 🩺 | **Crusher** *(Beverly)* | Code Reviewer & Debugger | `CR` code review · `DG` diagnose a bug · `TD` tech-debt assessment |
 | 🌟 | **Wesley** | Junior Developer | `QS` quick spec · `QD` quick dev · `SC` scaffold a project |
 | ⚡ | **Q** | Chaos Engineer | `CH` chaos scenario · `EC` edge-case review · `DA` devil's advocate |
@@ -41,10 +41,29 @@ And everyone already knows them, models included. You don't need pages of prompt
 
 Some of them have habits worth knowing about:
 
-- Data reads the entire story file before he touches any code, works through the tasks in order, and won't say a test passes unless he actually ran it.
+- Data reads the ticket and its plan in full before he says a word about the work, and won't say a test passes unless he actually ran it.
 - Worf labels every finding CRITICAL, HIGH, MEDIUM or LOW and won't water any of them down. Code without tests has no honor.
 - Q files everything he finds as an ASSUMPTION, EDGE_CASE, FAILURE_MODE or SCALABILITY problem and gives you a scenario that reproduces it.
 - Guinan doesn't write code or documents. She'll just keep asking you questions until you work it out.
+
+## BMad's workflows, the crew's voices
+
+The officers don't carry their own copies of BMad's processes. Each menu item hands the work to the BMad Method workflow that does that job, and the officer stays in character while it runs:
+
+| Officer | Runs |
+|---|---|
+| Picard | PRDs through `bmad-facilitate`; turning a PRD into epics and stories, readiness checks and replanning through BMad's ticket workflow |
+| Riker | The ticket workflow's board and story preparation; `bmad-retrospective` |
+| Data | `bmad-build` for stories and changes; `bmad-code-review` |
+| Wesley | `bmad-build` for quick specs, small changes and scaffolding |
+| Crusher | `bmad-code-review`, then her own diagnosis; bug fixes go to `bmad-build` |
+| La Forge | Architecture, readiness checks and threat models through `bmad-facilitate` |
+| Worf | `bmad-qa-generate-e2e-tests`; security audits and threat models through `bmad-facilitate` |
+| Troi | `bmad-brainstorming`, `bmad-deep-recon`, and requirements and UX design through `bmad-facilitate` |
+| Q | `bmad-review` with its edge-case and adversarial lenses; his chaos scenarios are his own |
+| Guinan | Nothing. She only talks |
+
+BMad's ticket workflow ships inside Sofia's skill (`bmad-agent-po`). Picard and Riker render it with themselves in her place, so she never shows up. BMad's own agents are still installed with the method module, but the crew never hands you to them: where a workflow would send you to John, Sally or Winston, the officer sends you to Picard, Troi or La Forge instead.
 
 ## How a feature moves through the ship
 
@@ -52,7 +71,7 @@ Roughly, from idea to merged code:
 
 ```text
   Troi ─────▶ Picard ─────▶ La Forge ─────▶ Picard + La Forge ─────▶ Riker ─────▶ Data ─────▶ Crusher / Worf ─────▶ Riker
- explore      PRD, epics    architecture    readiness check          sprint,      build       review, audit           retro
+ explore      PRD, epics    architecture    readiness check          board,       build       review, audit           retro
  & research   & stories                                              stories
 ```
 
@@ -60,37 +79,35 @@ You don't have to use every step. Wesley handles small, well-defined jobs like a
 
 ## Installation
 
-You'll need:
+You'll need Node.js, for `npx`, and [uv](https://docs.astral.sh/uv/), which BMad uses to run its scripts.
 
-- BMad Method v7.2.1 or newer in your project. If you don't have it yet, run `npx bmad-method install`.
-- [uv](https://docs.astral.sh/uv/). The agents use `uv run` to read BMad's config.
-- Node.js, for `npx`.
-
-### 1. Install the skills
+### 1. Install BMad and the crew
 
 From your project root:
+
+```bash
+npx bmad-method install -m method,dmackinn/bmad_tng/src/skills
+```
+
+That installs BMad's core tools, the BMad Method workflows the crew runs, and the crew. Add `-t claude-code` (or another agent id from `npx bmad-method --list-tools`) to choose which coding agent gets the skills.
+
+Already using BMad v7.2.1 or newer? Add the crew on its own:
 
 ```bash
 npx skills add dmackinn/bmad_tng --skill '*'
 ```
 
-Or from a local clone:
+Or from a local clone, `npx skills add /path/to/bmad_tng --skill '*'`.
 
-```bash
-npx skills add /path/to/bmad_tng --skill '*'
-```
-
-Add `-a claude-code` (or another agent id from `npx bmad-method --list-tools`) if you want to choose which coding agent gets the skills.
-
-### 2. Register the module
+### 2. Set up
 
 In your coding agent, say:
 
 ```text
-bmad setup tng
+bmad setup
 ```
 
-The BMad Agent records the module, checks it and lists the crew. There's nothing to configure, because TNG writes to the output folder your project already uses for BMad.
+The BMad Agent records the modules, checks them and lists the crew. If anything the crew needs from BMad Method is missing, it offers to install it. There's nothing else to configure, because TNG writes to the output folder your project already uses for BMad.
 
 ### 3. The crew takes over party mode
 
@@ -131,8 +148,10 @@ The crew writes to your BMad output folder (`_bmad-output/` unless you've change
 
 | What | Where |
 |---|---|
-| Documents (PRDs, architecture, stories, reviews, audits and so on) | `_bmad-output/<initiative>/<type>-<slug>/<type>-<slug>.md` |
-| Sprint tracking | `_bmad-output/<initiative>/sprint-status.yaml` |
+| Documents from BMad's templates (PRDs, architecture, UX, security reviews) | `_bmad-output/<initiative>/<template>-<slug>/` |
+| Epics, stories and their status | BMad's ticket tree, under `_bmad-output/<initiative>/` |
+| Build plans | Beside the ticket they build, or `plan-<slug>.md` for work with no ticket |
+| The crew's own notes (Q's chaos scenarios, Crusher's tech-debt assessments) | `_bmad-output/<initiative>/<type>-<slug>/<type>-<slug>.md` |
 
 With no active initiative, the `<initiative>/` part is dropped. The BMad Agent (`bmad`) can set or switch initiatives for you.
 
@@ -185,8 +204,18 @@ src/skills/
     ├── SKILL.md                 # trigger description and activation
     ├── customize.toml           # persona, principles and menu
     ├── bmod.toml                # module membership and help metadata
-    └── references/              # longer capabilities (PRD, architecture, ...)
+    ├── assets/                  # Picard and Riker: how they run BMad's ticket workflow
+    └── references/              # Q: the chaos scenario
 ```
+
+## Upgrading from 2.0
+
+In 2.1 the crew hands its work to BMad Method's workflows instead of carrying its own copies:
+
+- TNG now needs BMad's method module. `bmad setup` offers to install whatever is missing.
+- Picard and Riker keep epics, stories and their status in BMad's ticket tree. `sprint-status.yaml` isn't used anymore, and Riker's sprint planning means ordering and starting the next tickets.
+- Data, Wesley and Crusher build and review through `bmad-build` and `bmad-code-review`, so a build writes a plan beside its ticket instead of a Dev Agent Record in the story file.
+- The first officer you talk to makes the TNG crew party mode's default room. See [The crew takes over party mode](#3-the-crew-takes-over-party-mode).
 
 ## Upgrading from 1.x
 

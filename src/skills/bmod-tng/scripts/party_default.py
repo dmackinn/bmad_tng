@@ -8,7 +8,13 @@ Party mode reads `default_party` only from `_bmad/custom/bmad-party-mode.toml`
 (team) and `bmad-party-mode.user.toml` (personal). When neither sets it, this
 adds `default_party = "tng-crew"` to the team file. When either already sets
 it, to any value including "", nothing changes: that is the user's choice, and
-`default_party = ""` is how they turn the crew room off.
+`default_party = ""` is how they turn the crew room off. In a linked git
+worktree, the personal file falls back to the main checkout's, as BMad's own
+resolver does.
+
+The files are read directly rather than through resolve_customization.py,
+because the merged value cannot tell a user's explicit `default_party = ""`
+from the shipped default.
 
 Prints one JSON object: {"status": "set" | "kept" | "skipped", "file": ..., ...}.
 
@@ -63,9 +69,27 @@ def with_default(text: str) -> str:
     return f"{text}\n[workflow]\n{line}\n" if text else NEW_FILE
 
 
+def personal_file(project_root: Path, custom: Path) -> Path:
+    """The personal override BMad reads: the local one, else a linked worktree's main-checkout copy."""
+    local = custom / USER_FILE
+    if local.exists():
+        return local
+    scripts = project_root / "_bmad" / "scripts"
+    if str(scripts) not in sys.path:
+        sys.path.insert(0, str(scripts))
+    try:
+        from config_utils import worktree_fallback_custom_file_path
+    except Exception:
+        return local
+    try:
+        return worktree_fallback_custom_file_path(project_root, USER_FILE) or local
+    except Exception:
+        return local
+
+
 def run(project_root: Path) -> dict[str, object]:
     custom = project_root / "_bmad" / "custom"
-    team, user = custom / TEAM_FILE, custom / USER_FILE
+    team, user = custom / TEAM_FILE, personal_file(project_root, custom)
     for path in (user, team):
         try:
             found, value = configured(path)

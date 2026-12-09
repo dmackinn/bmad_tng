@@ -101,6 +101,24 @@ class PartyDefaultTest(unittest.TestCase):
         self.assertEqual(result["status"], "skipped")
         self.assertFalse(self.custom.exists())
 
+    def test_reads_a_linked_worktrees_personal_file_from_the_main_checkout(self):
+        main = self.root / "main"
+        (main / "_bmad" / "custom").mkdir(parents=True)
+        (main / "_bmad" / "custom" / "bmad-party-mode.user.toml").write_text('[workflow]\ndefault_party = ""\n')
+        worktree = self.root / "wt"
+        (worktree / "_bmad" / "scripts").mkdir(parents=True)
+        (worktree / "_bmad" / "scripts" / "config_utils.py").write_text(
+            "from pathlib import Path\n"
+            "def worktree_fallback_custom_file_path(project_root, filename):\n"
+            f"    return Path({str(main)!r}) / '_bmad' / 'custom' / filename\n"
+        )
+        result = party_default.run(worktree)
+        self.assertEqual(result["status"], "kept")
+        self.assertEqual(result["default_party"], "")
+        self.assertFalse((worktree / "_bmad" / "custom" / "bmad-party-mode.toml").exists())
+        sys.modules.pop("config_utils", None)
+        sys.path.remove(str(worktree / "_bmad" / "scripts"))
+
     def test_cli_prints_one_json_object(self):
         out = subprocess.run(
             [sys.executable, str(SCRIPT), "--project-root", str(self.root)],

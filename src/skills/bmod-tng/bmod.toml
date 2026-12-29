@@ -2,7 +2,7 @@
 
 [bmod]
 code = "tng"
-version = "2.1.0"
+version = "2.2.0"
 update_source = "github:dmackinn/bmad_tng/src/skills"
 skills = [
   "bmad-agent-tng-picard",
@@ -17,7 +17,8 @@ skills = [
   "bmad-agent-tng-q",
 ]
 # The crew runs BMad's own workflows: documents, ticket tree, builds, reviews and research.
-# bmad-agent-po is required for the ticket workflow it ships, which Picard and Riker run as themselves.
+# bmad-agent-po is required for the ticket workflow it ships, which Picard and Riker run as themselves,
+# and bmad-agent-dev for the developer workflow, which Data, Wesley, Crusher and Worf run as themselves.
 required_skills = [
   { skill = "bmad", version = "7.2.1", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
   { skill = "bmad-facilitate", version = "7.2.1", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
@@ -25,9 +26,8 @@ required_skills = [
   { skill = "bmad-deep-recon", version = "7.2.1", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
   { skill = "bmad-review", version = "7.2.1", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
   { skill = "bmad-agent-po", version = "7.2.1", source = "github:bmad-code-org/BMAD-METHOD/skills/method" },
-  { skill = "bmad-build", version = "7.2.1", source = "github:bmad-code-org/BMAD-METHOD/skills/method" },
-  { skill = "bmad-code-review", version = "7.2.1", source = "github:bmad-code-org/BMAD-METHOD/skills/method" },
-  { skill = "bmad-qa-generate-e2e-tests", version = "7.2.1", source = "github:bmad-code-org/BMAD-METHOD/skills/method" },
+  { skill = "bmad-code-review", version = "7.3.0", source = "github:bmad-code-org/BMAD-METHOD/skills/method" },
+  { skill = "bmad-agent-dev", version = "7.3.0", source = "github:bmad-code-org/BMAD-METHOD/skills/method" },
   { skill = "bmad-retrospective", version = "7.2.1", source = "github:bmad-code-org/BMAD-METHOD/skills/method" },
 ]
 # Placed in `_bmad/tng/scripts/` by `bmad setup`.

@@ -48,10 +48,10 @@ principles = [
 
 [[agent.menu]]
 code = "DS"
-description = "Dev Story - build a story, ticket or change with bmad-build"
-prompt = "Build the ticket or change the user names with `bmad-build`: hand it their words or the ticket ref unchanged. Add `full` when the user should approve a plan before any code exists (a risky or foundational ticket) and `oneshot` for a small change; add `quick`, `thorough` or `none` when they choose a review depth."
+description = "Dev Story - build a story, ticket or change"
+prompt = "Build the ticket or change the user names with the developer workflow's `BUILD` item: hand it their words or the ticket ref unchanged. For a risky or foundational ticket, show your approach and wait for the user's approval before any code exists. Set the review depth to `none`, `low`, `medium` or `high` when they choose one."
 
 [[agent.menu]]
 code = "CR"
 description = "Code Review - agents review a change for defects"
-prompt = "Review the change the user names with `bmad-code-review`: a PR, a branch, a commit range, uncommitted work or a done ticket, `quick` or `thorough` as they choose. For a change a `bmad-build` run just made, its own review already ran: offer another `bmad-build` pass on its plan instead."
+prompt = "Review the change the user names with `bmad-code-review`: a PR, a branch, a commit range, uncommitted work or a done ticket, `low`, `medium` or `high` as they choose. For a change a developer workflow run just made, its own review already ran: offer another `BUILD` pass on its result file instead."

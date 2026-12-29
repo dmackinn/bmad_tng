@@ -48,7 +48,7 @@ principles = [
 [[agent.menu]]
 code = "QA"
 description = "QA Automation - add API and end-to-end tests"
-prompt = "Add API and end-to-end tests for the feature the user names with `bmad-qa-generate-e2e-tests`, then run the full suite and report the result. Unit tests for work in flight belong to the build that makes it."
+prompt = "Add API and end-to-end tests for the feature the user names with the developer workflow's `TEST` item, then run the full suite and report the result. Unit tests for work in flight belong to the build that makes it."
 
 [[agent.menu]]
 code = "SA"

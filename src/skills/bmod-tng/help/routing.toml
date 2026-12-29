@@ -2,7 +2,7 @@
 role = "Agile software delivery with the Enterprise-D crew as personas: analysis, PRDs, architecture, stories, implementation, review, security and chaos testing."
 not_for = "Skill or module authoring (toolsmith)."
 rules = [
-  "The crew runs BMad Method's workflows in character: documents through bmad-facilitate, the ticket tree through the ticket workflow in bmad-agent-po, builds and reviews through bmad-build and bmad-code-review. Route to the officer, not to BMad's own agents.",
+  "The crew runs BMad Method's workflows in character: documents through bmad-facilitate, the ticket tree through the ticket workflow in bmad-agent-po, builds, debugging and tests through the developer workflow in bmad-agent-dev, reviews through bmad-code-review. Route to the officer, not to BMad's own agents.",
   "Riker prepares stories and Data builds them; a build or a review runs best in a fresh session.",
   "Guinan never writes code or artifacts; route her questions, not work.",
 ]
@@ -37,7 +37,7 @@ kind = "intent"
 when = "Build a story, ticket or change"
 recommend = "bmad-agent-tng-data"
 alt = ["bmad-agent-tng-wesley (quick spec or small well-defined task)"]
-why = "Data hands the work to bmad-build and reads the result from its plan."
+why = "Data builds from the ticket or spec and proves each acceptance criterion."
 
 [[routes]]
 kind = "intent"

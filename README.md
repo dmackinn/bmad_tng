@@ -4,7 +4,7 @@
 
 TNG is a [BMad Method](https://github.com/bmad-code-org/BMAD-METHOD) module that adds the senior staff of the *Enterprise-D* to your project as AI agents. Each officer has a job on the delivery team. Picard is the product owner, Riker runs the sprint, Data writes the code, Worf handles QA and security, and so on down the table. Q is also here, mostly to break your plans.
 
-Each officer is a standalone skill, so they work in any coding agent the skills CLI supports (Claude Code, Cursor, Codex and others). They plug into BMad v7's config, customization and party mode like any other BMad agent, and they do the work with BMad Method's own workflows: PRDs and architecture through `bmad-facilitate`, the ticket tree, `bmad-build`, `bmad-code-review` and the rest. You get BMad's process with the Enterprise crew doing the talking.
+Each officer is a standalone skill, so they work in any coding agent the skills CLI supports (Claude Code, Cursor, Codex and others). They plug into BMad v7's config, customization and party mode like any other BMad agent, and they do the work with BMad Method's own workflows: PRDs and architecture through `bmad-facilitate`, the ticket tree, builds, `bmad-code-review` and the rest. You get BMad's process with the Enterprise crew doing the talking.
 
 ## Why the TNG crew?
 
@@ -54,16 +54,16 @@ The officers don't carry their own copies of BMad's processes. Each menu item ha
 |---|---|
 | Picard | PRDs through `bmad-facilitate`; turning a PRD into epics and stories, readiness checks and replanning through BMad's ticket workflow |
 | Riker | The ticket workflow's board and story preparation; `bmad-retrospective` |
-| Data | `bmad-build` for stories and changes; `bmad-code-review` |
-| Wesley | `bmad-build` for quick specs, small changes and scaffolding |
-| Crusher | `bmad-code-review`, then her own diagnosis; bug fixes go to `bmad-build` |
+| Data | BMad's developer workflow for stories and changes; `bmad-code-review` |
+| Wesley | The developer workflow for quick specs, small changes and scaffolding |
+| Crusher | `bmad-code-review`, then her own diagnosis; debugging and bug fixes through the developer workflow |
 | La Forge | Architecture, readiness checks and threat models through `bmad-facilitate` |
-| Worf | `bmad-qa-generate-e2e-tests`; security audits and threat models through `bmad-facilitate` |
+| Worf | API and end-to-end tests through the developer workflow; security audits and threat models through `bmad-facilitate` |
 | Troi | `bmad-brainstorming`, `bmad-deep-recon`, and requirements and UX design through `bmad-facilitate` |
 | Q | `bmad-review` with its edge-case and adversarial lenses; his chaos scenarios are his own |
 | Guinan | Nothing. She only talks |
 
-BMad's ticket workflow ships inside Sofia's skill (`bmad-agent-po`). Picard and Riker render it with themselves in her place, so she never shows up. BMad's own agents are still installed with the method module, but the crew never hands you to them: where a workflow would send you to John, Sally or Winston, the officer sends you to Picard, Troi or La Forge instead.
+BMad's ticket workflow ships inside Sofia's skill (`bmad-agent-po`). Picard and Riker render it with themselves in her place, so she never shows up. The developer workflow ships inside Amelia's (`bmad-agent-dev`), and Data, Wesley, Crusher and Worf run it the same way. BMad's own agents are still installed with the method module, but the crew never hands you to them: where a workflow would send you to John, Sally or Winston, the officer sends you to Picard, Troi or La Forge instead.
 
 ## How a feature moves through the ship
 
@@ -91,7 +91,7 @@ npx bmad-method install -m method,dmackinn/bmad_tng/src/skills
 
 That installs BMad's core tools, the BMad Method workflows the crew runs, and the crew. Add `-t claude-code` (or another agent id from `npx bmad-method --list-tools`) to choose which coding agent gets the skills.
 
-Already using BMad v7.2.1 or newer? Add the crew on its own:
+The crew needs BMad v7.3.0 or newer. Already using it? Add the crew on its own:
 
 ```bash
 npx skills add dmackinn/bmad_tng --skill '*'
@@ -204,9 +204,19 @@ src/skills/
     ├── SKILL.md                 # trigger description and activation
     ├── customize.toml           # persona, principles and menu
     ├── bmod.toml                # module membership and help metadata
-    ├── assets/                  # Picard and Riker: how they run BMad's ticket workflow
+    ├── assets/                  # how Picard and Riker run BMad's ticket workflow, and
+│                            #   Data, Wesley, Crusher and Worf its developer workflow
     └── references/              # Q: the chaos scenario
 ```
+
+## Upgrading from 2.1
+
+BMad 7.3 retired `bmad-qa-generate-e2e-tests` and deprecated `bmad-build`, so the crew no longer uses either:
+
+- TNG now needs BMad v7.3.0 or newer. Run `npx bmad-method update`, then `bmad setup`.
+- Data, Wesley, Crusher and Worf run the developer workflow in `bmad-agent-dev`. A build from a ticket or spec writes `*-result.md` beside it, and Wesley's quick spec writes `spec-<slug>.md`.
+- Settings in `_bmad/custom/bmad-build.toml` don't carry over. Ask `bmad-customize` to move them to `bmad-agent-dev.toml`.
+- Review depths are now `none` (builds only), `low`, `medium` and `high`. `medium` replaces `quick` and `high` replaces `thorough`.
 
 ## Upgrading from 2.0
 
@@ -214,7 +224,7 @@ In 2.1 the crew hands its work to BMad Method's workflows instead of carrying it
 
 - TNG now needs BMad's method module. `bmad setup` offers to install whatever is missing.
 - Picard and Riker keep epics, stories and their status in BMad's ticket tree. `sprint-status.yaml` isn't used anymore, and Riker's sprint planning means ordering and starting the next tickets.
-- Data, Wesley and Crusher build and review through `bmad-build` and `bmad-code-review`, so a build writes a plan beside its ticket instead of a Dev Agent Record in the story file.
+- Data, Wesley and Crusher build and review through BMad's own workflows, so a build writes its result beside its ticket instead of a Dev Agent Record in the story file.
 - The first officer you talk to makes the TNG crew party mode's default room. See [The crew takes over party mode](#3-the-crew-takes-over-party-mode).
 
 ## Upgrading from 1.x
